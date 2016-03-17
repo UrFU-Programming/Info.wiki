@@ -8,6 +8,11 @@ Git — это [система контроля версий](https://git-scm.co
   1. Для 32-битных систем: ```git config --global core.editor "'C:/Program Files/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"```
 
   2. Для 64-битных систем: ```git config --global core.editor "'C:/Program Files (x86)/Notepad++/notepad++.exe' -multiInst -notabbar -nosession -noPlugin"```
+4. Добавляем сокращения:
+```
+git config --global alias.co checkout
+git config --global alias.st status
+```
 
 ## Использование
 
