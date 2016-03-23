@@ -19,6 +19,32 @@
 * После ключевого слова и перед фигурной скобкой (если она не является первым символом в строке) всегда ставится ровно один пробел.
 * Для указателей и ссылок: всегда ставится один пробел между типом и ‘*’ или ‘&’, но никогда не ставится пробел между ‘*’ или ‘&’ и названием переменной.
 
+Пример:
+
+<pre>
+void CTelegramDispatcher::ensureSignedConnection(CTelegramConnection *connection)
+{
+    if (connection->status() == CTelegramConnection::ConnectionStatusDisconnected) {
+        connection->connectToDc();
+    } else {
+        // If need an exported auth to sign in
+        if (connection->authState() == CTelegramConnection::AuthStateHaveAKey) { 
+            quint32 dc = connection->dcInfo().id;
+
+            if (m_exportedAuthentications.contains(dc)) {
+                connection->authImportAuthorization(m_exportedAuthentications.value(dc).first,
+                                                  m_exportedAuthentications.value(dc).second);
+            } else {
+                if (activeConnection()->authState() == CTelegramConnection::AuthStateSignedIn) {
+                    activeConnection()->authExportAuthorization(dc);
+                }
+            }
+        }
+        // Else - nothing to do.
+    }
+}
+</pre>
+
 === Определение класса ===
 Порядок секций:
 # public
