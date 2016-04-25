@@ -24,8 +24,10 @@ git config --global alias.st status
 
 ### Работа с несколькими репозиториями
 
-```git remote add <название репозитория> <адрес репозитория>```
-```git remote add urfu https://github.com/UrFU-Programming/IsitMessenger.git```
+```
+git remote add <название репозитория> <адрес репозитория>
+git remote add urfu https://github.com/UrFU-Programming/IsitMessenger.git
+```
 
 Теперь для того, чтобы принять изменения из urfu, можете сделать:
 ```
